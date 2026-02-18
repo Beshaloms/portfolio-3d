@@ -12,6 +12,10 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 renderer.setSize(window.innerWidth, window.innerHeight)
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = THREE.PCFSoftShadowMap
+//desactivo sombrar en movil
+if (window.innerWidth < 768) {
+  renderer.shadowMap.enabled = false
+}
 
 
 // ---------- Scene / Camera ----------
@@ -32,6 +36,9 @@ const camera = new THREE.PerspectiveCamera(
   200
 )
 camera.position.set(7, 5, 10)
+if (window.innerWidth < 768) {
+  camera.position.set(5, 4, 8)
+}
 
 const controls = new OrbitControls(camera, renderer.domElement)
 controls.enableDamping = true
@@ -39,6 +46,14 @@ controls.target.set(0, 1, 0)
 controls.minDistance = 4
 controls.maxDistance = 22
 controls.maxPolarAngle = Math.PI * 0.48
+
+
+
+if (window.innerWidth < 768) {
+  controls.minDistance = 6
+  controls.maxDistance = 12
+  controls.maxPolarAngle = Math.PI * 0.45
+}
 
 // ---------- Lights ----------
 scene.add(new THREE.AmbientLight(0x6fa9ff, 0.4))
