@@ -306,13 +306,206 @@ layer3.castShadow = true
   return hitbox
 }
 
+//-----Piedras
+function makeRock({ x, z, label }) {
 
+  const group = new THREE.Group()
+  group.position.set(x, 0, z)
+  group.userData.label = label
+
+  const rock = new THREE.Mesh(
+    new THREE.DodecahedronGeometry(0.9, 0),
+    new THREE.MeshStandardMaterial({
+      color: 0x7a7a7a,
+      roughness: 1
+    })
+  )
+
+  rock.position.y = 0.6
+  rock.castShadow = true
+  group.add(rock)
+
+  // hitbox invisible
+  const hitbox = new THREE.Mesh(
+    new THREE.SphereGeometry(1.2, 8, 8),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 })
+  )
+  hitbox.position.y = 0.8
+  hitbox.userData = { ...group.userData }
+  group.add(hitbox)
+
+  scene.add(group) 
+  return hitbox
+}
+//---------planta magica
+function makeMagicPlant({ x, z, label }) {
+  const group = new THREE.Group()
+  group.position.set(x, 0, z)
+  group.userData.label = label
+
+  // tallo con forma más natural
+  const stem = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.08, 0.12, 1.2, 10),
+    new THREE.MeshStandardMaterial({ color: 0x1f6b34, roughness: 1 })
+  )
+  stem.position.y = 0.6
+  stem.castShadow = true
+  group.add(stem)
+
+  // hojas (3 hojas en cruz)
+  const leafMat = new THREE.MeshStandardMaterial({
+    color: 0x39b54a,
+    roughness: 0.9
+  })
+
+  function leaf(y, ry) {
+    const l = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.6, 8), leafMat)
+    l.position.y = y
+    l.rotation.z = Math.PI * 0.5
+    l.rotation.y = ry
+    l.castShadow = true
+    return l
+  }
+
+  group.add(leaf(0.55, 0))
+  group.add(leaf(0.55, Math.PI * 0.66))
+  group.add(leaf(0.55, Math.PI * 1.33))
+
+  // flor / brote (más creíble que esfera)
+  const bud = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.18, 0),
+    new THREE.MeshStandardMaterial({
+      color: 0x7cffc4,
+      emissive: 0x2cffb2,
+      emissiveIntensity: 0.9,
+      roughness: 0.3
+    })
+  )
+  bud.position.y = 1.25
+  bud.castShadow = true
+  group.add(bud)
+
+  // hitbox invisible
+  const hitbox = new THREE.Mesh(
+    new THREE.SphereGeometry(0.8, 8, 8),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 })
+  )
+  hitbox.position.y = 0.9
+  hitbox.userData = { ...group.userData }
+  group.add(hitbox)
+
+  // guardamos referencias para animar luego
+  group.userData.bud = bud
+  group.userData.stem = stem
+
+  scene.add(group)
+  return hitbox
+}
+//----------otra planta
+function makeTechCrystal({ x, z, label }) {
+
+  const group = new THREE.Group()
+  group.position.set(x, 0, z)
+  group.userData.label = label
+
+  // base
+  const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.5, 0.6, 0.15, 20),
+    new THREE.MeshStandardMaterial({
+      color: 0x0b1d2a,
+      metalness: 1,
+      roughness: 0.4
+    })
+  )
+  base.position.y = 0.08
+  base.castShadow = true
+  group.add(base)
+
+  // cristal (forma bonita y simple)
+  const crystal = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.5, 0),
+    new THREE.MeshStandardMaterial({
+      color: 0x00e5ff,
+      emissive: 0x00e5ff,
+      emissiveIntensity: 1.5,
+      metalness: 0,
+      roughness: 0.2
+    })
+  )
+  crystal.position.y = 0.9
+  crystal.castShadow = true
+  group.add(crystal)
+
+  // hitbox invisible
+  const hitbox = new THREE.Mesh(
+    new THREE.SphereGeometry(0.9, 10, 10),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 })
+  )
+  hitbox.position.y = 0.9
+  hitbox.userData = { ...group.userData }
+  group.add(hitbox)
+
+  // guardar para animación
+  group.userData.crystal = crystal
+
+  scene.add(group)
+  return hitbox
+}
 // ---------- “Trees” as navigation ----------
 const clickable = []
-clickable.push(makeTree({ x: -3.5, z: -2.5, label: 'about' }))
-clickable.push(makeTree({ x:  3.5, z: -2.0, label: 'projects' }))
-clickable.push(makeTree({ x: -2.8, z:  3.2, label: 'skills' }))
-clickable.push(makeTree({ x:  3.2, z:  3.6, label: 'contact' }))
+clickable.push(makeTechCrystal({ x: -5.5, z: -2.5, label: 'about' }))
+clickable.push(makeTechCrystal({ x: 3.5, z: -2.0, label: 'projects' }))
+clickable.push(makeTechCrystal({ x: -2.8, z: 3.2, label: 'skills' }))
+clickable.push(makeTechCrystal({ x: 3.2, z: 3.6, label: 'contact' }))
+clickable.push(makeTechCrystal({ x: 6, z: -1, label: 'java' }))
+clickable.push(makeMagicPlant({ x: -6, z: 1, label: 'spring' }))
+clickable.push(makeTechCrystal({ x: -8, z: 1, label: 'android' }))
+clickable.push(makeTechCrystal({ x: -10, z: 1, label: 'php' }))
+
+// decorativos
+makeRock({ x: 6, z: -1 })
+makeTree({ x: -3.5, z: -2.5})
+makeTree({ x: -4.8, z: 3.2})
+makeTree({ x: 4.2, z: 3.6})
+makeRock({ x: 3.9, z: -5 })
+makeTree({ x: 1.2, z: 3.6})
+makeTree({ x: 0.5, z: 1.6})
+makeTree({ x:  5.5, z: -2.0})
+makeTree({ x: -8, z: -3 })
+makeTree({ x: -6, z: 2 })
+makeTree({ x: 7, z: 5 })
+makeRock({ x: -12, z: -1})
+makeTree({ x: -10, z: 5})
+makeTree({ x: -3, z: 10})
+makeTree({ x: -2, z: 3.6})
+makeTree({ x: 0.5, z: 8.6})
+makeTree({ x: 1, z: 6.6})
+
+function plantForest(amount = 40, radius = 35) {
+
+  for (let i = 0; i < amount; i++) {
+
+    const x = (Math.random() - 0.5) * radius
+    const z = (Math.random() - 0.5) * radius
+    const x1=x+1;
+    const z2=z+1;
+
+    // evitamos que salgan encima del centro
+    if (Math.abs(x) < 4 && Math.abs(z) < 4) continue
+
+   
+
+    makeTree({ x, z })
+    makeMagicPlant({  
+        x: x + Math.random()*3 - 1,
+        z: z + Math.random()*3 - 1
+      })
+  }
+}
+
+// crear bosque decorativo
+plantForest(60, 60)
+
 
 // ---------- UI Panel ----------
 const panel = document.querySelector('#panel')
@@ -393,7 +586,38 @@ const CONTENT = {
       
       </ul>
     `
-  }
+  },
+  java: {
+  title: '☕ Java',
+  html: `<p>Lenguaje principal con el que desarrollo aplicaciones MVC, backend y lógica.</p>`
+},
+spring: {
+  title: '🌿 Spring Boot',
+  html: `<p>Framework backend para APIs y aplicaciones empresariales.</p>`
+},
+android: {
+  title: '📱 Android - Jetpack Compose',
+  html: `
+    <p>Desarrollo de apps Android con <strong>Kotlin</strong> y <strong>Jetpack Compose</strong>.</p>
+    <ul>
+      <li>UI declarativa con Compose</li>
+      <li>Navegación y gestión de estado</li>
+      <li>Arquitectura (MVVM) y buenas prácticas</li>
+    </ul>
+  `
+},
+php: {
+  title: '🐘 PHP',
+  html: `
+    <p>Desarrollo backend con <strong>PHP</strong> para aplicaciones web dinámicas.</p>
+    <ul>
+      <li>Creación de APIs y lógica de servidor</li>
+      <li>Conexión a bases de datos (MySQL / MariaDB)</li>
+      <li>Procesamiento de formularios y sesiones</li>
+      <li>Uso en proyectos web y CMS como WordPress</li>
+    </ul>
+  `
+}
 }
 
 function openPanel(key) {
@@ -579,6 +803,15 @@ function tick() {
  if (textMesh) {
   textMesh.lookAt(camera.position)
 }
+//animacion planta
+scene.traverse((o)=>{
+  if(o.userData?.crystal){
+    o.userData.crystal.rotation.y += 0.01
+    o.userData.crystal.position.y = 0.9 + Math.sin(clock.elapsedTime*2)*0.05
+  }
+})
+
+
 //lago
 if (lake) {
   const pos = lake.geometry.attributes.position

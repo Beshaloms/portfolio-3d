@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# 🔽 recomendable añadir
+.vite
+coverage
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
