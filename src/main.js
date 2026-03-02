@@ -461,7 +461,7 @@ clickable.push(makeTechCrystal({ x: 6, z: -1, label: 'java' }))
 clickable.push(makeMagicPlant({ x: -6, z: 1, label: 'spring' }))
 clickable.push(makeTechCrystal({ x: -8, z: 1, label: 'android' }))
 clickable.push(makeTechCrystal({ x: -10, z: 1, label: 'php' }))
-clickable.push(makeTechCrystal({ x: 10, z: 5, label: 'tarot' }))
+clickable.push(makeTechCrystal({ x: 4, z: 5, label: 'tarot' }))
 
 // decorativos
 makeRock({ x: 6, z: -1 })
