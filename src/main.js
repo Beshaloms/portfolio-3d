@@ -461,6 +461,7 @@ clickable.push(makeTechCrystal({ x: 6, z: -1, label: 'java' }))
 clickable.push(makeMagicPlant({ x: -6, z: 1, label: 'spring' }))
 clickable.push(makeTechCrystal({ x: -8, z: 1, label: 'android' }))
 clickable.push(makeTechCrystal({ x: -10, z: 1, label: 'php' }))
+clickable.push(makeTechCrystal({ x: 10, z: 5, label: 'tarot' }))
 
 // decorativos
 makeRock({ x: 6, z: -1 })
@@ -617,7 +618,11 @@ php: {
       <li>Uso en proyectos web y CMS como WordPress</li>
     </ul>
   `
-}
+},
+  tarot:{
+    title:'www.senderosdeltarot.com',
+    html:`    <p>Web desarrollada en Java</p>`
+
 }
 
 function openPanel(key) {
